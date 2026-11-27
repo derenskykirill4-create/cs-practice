@@ -8,10 +8,13 @@ def make_hours() -> list[int]:
 
 def vector_report(values: list[float]) -> dict:
     z = np.array(values, dtype=float)
+    n = len(z)
+    half = n // 2
+    start = (n - half) // 2
     ext = {
         "third": z[2].item(),
         "last": z[-1].item(),
-        "middle": z[2:len(z)-2].tolist(),
+        "middle": z[start:start + half].tolist(),
         "every_second": z[::2].tolist(),
         "reversed": z[::-1].tolist(),
 
