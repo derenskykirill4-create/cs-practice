@@ -1,42 +1,33 @@
 import numpy as np
 
 
+def make_hours():
+    return np.arange(0, 24, 3).tolist()
 
-def make_hours() -> list[int]:
-    z = np.arange(0, 24, 3).tolist()
-    return z
+def vector_report(values):
+    v = np.asarray(values, dtype=float)
+    return { "third": v[2].item(),
+             "last": v[-1].item(),
+             "middle": v[2:6].tolist(),
+             "every_second": v[::2].tolist(),
+             "reversed": v[::-1].tolist(),
+             }
 
-def vector_report(values: list[float]) -> dict:
-    z = np.array(values, dtype=float)
-    n = len(z)
-    half = n // 2
-    start = (n - half) // 2
-    ext = {
-        "third": z[2].item(),
-        "last": z[-1].item(),
-        "middle": z[start:start + half].tolist(),
-        "every_second": z[::2].tolist(),
-        "reversed": z[::-1].tolist(),
+def change_vector(values):
+    v = np.asarray(values, dtype=float).copy()
+    v[2:4] = 99
+    v[::2] = -1
+    return v.tolist()
 
-}
-    return ext
+def cap_above(values, limit):
+    v = np.asarray(values, dtype=float).copy()
+    mask = v > limit
+    v[mask] = limit
+    return v.tolist()
 
-def change_vector(values: list[float]) -> list[float]:
-    z = np.array(values, dtype=float)
-    x = z.copy()
-    x[2:5] = 99
-    x[::2] = np.full_like(x[::2], -1)
-    return x.tolist()
-
-def cap_above(values: list[float], limit: float) -> list[float]:
-    z = np.array(values, dtype=float)
-    z[z > limit] = limit
-    return z.tolist()
-
-def celsius_to_fahrenheit(values: list[float]) -> list[float]:
-    z = np.array(values, dtype=float)
-    y = z * 9 / 5 + 32
-    return y.tolist()
+def celsius_to_fahrenheit(values):
+    v = np.asarray(values, dtype=float)
+    return (v * 9 / 5 + 32).tolist()
 
 
 
