@@ -19,6 +19,7 @@ plt.legend()
 plt.show()
 
 #2
+
 courses = ["Python", "Английский", "Дизайн", "Робототехника"]
 students = [34, 21, 17, 28]
 
@@ -29,7 +30,6 @@ plt.xlabel('Факультатив')
 plt.ylabel('Студенты, чел')
 plt.legend()
 plt.show()
-
 
 #3
 
@@ -46,7 +46,6 @@ plt.ylabel('Число студентов')
 plt.grid(True)
 plt.show()
 
-
 #4
 
 study_hours = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6]
@@ -57,6 +56,8 @@ plt.title('Подготовка и результат теста')
 plt.xlabel('Подготовка, часы')
 plt.ylabel('Баллы')
 plt.show()
+
+
 
 #5
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
